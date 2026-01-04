@@ -21,8 +21,7 @@ function validateAppointments() {
         );
 
         if (index < totalAppointments) {
-            // setImmediate permite ceder el control al Event Loop
-            setImmediate(processBatch);
+            setImmediate(processBatch);// setImmediate permite ceder el control al Event Loop
         } else {
             console.log('Validación de citas completada');
         }
