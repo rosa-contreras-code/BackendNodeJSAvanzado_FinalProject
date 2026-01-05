@@ -1,25 +1,57 @@
-const { citas } = require('../utils/mockData');
+const citaService = require('../services/citas.service');
 
-function getCitas(req, res) {
+async function create(req, res) {
+    const user = req.usuario; // viene del JWT
+
+    // Si es profesional, solo puede crear citas para sí mismo
+    if (user.tipo_usuario === 2 && req.body.id_usuario !== user.id) {
+        return res.status(403).json({
+            message: 'No puede agendar citas para otro profesional'
+        });
+    }
+
+    try {
+        const cita = await citaService.createCita(req.body);
+        res.status(201).json(cita);
+    } catch (error) {
+        res.status(400).json({ message: error.message });
+    }
+}
+
+
+async function getAll(req, res) {
+    const citas = await citaService.getAllCitas();
     res.json(citas);
 }
 
-function createCita(req, res) {
-    const nuevaCita = req.body;
-
-    if (!nuevaCita.profesional || !nuevaCita.fecha || !nuevaCita.hora || !nuevaCita.cliente || !nuevaCita.servicio) {
-        return res.status(400).json({ message: 'Complete todos los campos por favor' });
+async function getById(req, res) {
+    const cita = await citaService.getCitaById(req.params.id);
+    if (!cita) {
+        return res.status(404).json({ message: 'Cita no encontrada' });
     }
+    res.json(cita);
+}
 
-    citas.push({
-        id: citas.length + 1,
-        ...nuevaCita
-    });
+async function update(req, res) {
+    const cita = await citaService.updateCita(req.params.id, req.body);
+    if (!cita) {
+        return res.status(404).json({ message: 'Cita no encontrada' });
+    }
+    res.json(cita);
+}
 
-    res.status(201).json({ message: 'Cita creada', nuevaCita });
+async function remove(req, res) {
+    const deleted = await citaService.deleteCita(req.params.id);
+    if (!deleted) {
+        return res.status(404).json({ message: 'Cita no encontrada' });
+    }
+    res.json({ message: 'Cita eliminada correctamente' });
 }
 
 module.exports = {
-    getCitas,
-    createCita
+    create,
+    getAll,
+    getById,
+    update,
+    remove
 };

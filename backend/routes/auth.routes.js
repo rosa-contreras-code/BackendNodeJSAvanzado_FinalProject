@@ -7,28 +7,8 @@ const { isAdmin } = require('../middlewares/role.middleware');
 const router = express.Router();
 
 router.post('/login', ctrl.login);
- router.post(
-    '/',
-    authenticateToken,
-    isAdmin,
-    ctrl.create
-);
-// router.get(
-//     '/:id',
-//     authenticateToken,
-//     isAdmin,
-//     ctrl.getById
-// );
-// router.put(
-//     '/:id',
-//     authenticateToken,
-//     isAdmin,
-//     ctrl.update
-// );
-// router.delete(
-//     '/:id',
-//     authenticateToken,
-//     isAdmin,
-//     ctrl.remove
-// );
+router.post('/', authenticateToken, isAdmin, ctrl.create);
+router.get('/:id', authenticateToken, isAdmin, ctrl.getById);
+router.put('/:id', authenticateToken, isAdmin, ctrl.update);
+router.delete('/:id', authenticateToken, isAdmin, ctrl.remove);
 module.exports = router;

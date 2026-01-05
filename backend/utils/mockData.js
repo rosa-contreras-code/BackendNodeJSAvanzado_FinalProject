@@ -1,12 +1,3 @@
-//Simulación de datos para pruebas
-// const usuarios = [{
-//     id: 1,
-//     nombre: 'María Rivera',
-//     usuario: 'maria_rivera',
-//     contrasena: '12345',
-//     tipo_usuario: 'administrador',
-// }];
-
 const citas = [
     {
         id: 1,
@@ -19,4 +10,4 @@ const citas = [
     }
 ]
 
-module.exports = {/*usuarios,*/ citas};
+module.exports = { citas };
