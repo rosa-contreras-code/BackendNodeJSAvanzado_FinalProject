@@ -32,7 +32,6 @@ async function createUser(data) {
     });
 }
 
-
 async function getAllUsers() {
     return await User.findAll();
 }

@@ -45,8 +45,6 @@ async function createCita(data) {
     });
 }
 
-
-
 async function getAllCitas() {
     return await Cita.findAll();
 }

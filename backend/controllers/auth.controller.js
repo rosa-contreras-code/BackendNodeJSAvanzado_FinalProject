@@ -7,6 +7,12 @@ const SECRET_KEY = process.env.JWT_SECRET;
 async function login(req, res) {
     const { usuario, contrasena } = req.body;
 
+    // VALIDACIÓN OBLIGATORIA
+    if (!usuario || !contrasena) {
+        return res.status(400).json({
+            message: 'Usuario y contraseña son obligatorios'
+        });
+    }
     try {
         const users = await userService.getAllUsers();
         const user = users.find(
@@ -46,7 +52,7 @@ async function create(req, res) {
         const user = await userService.createUser(req.body);
         res.status(201).json(user);
     } catch (error) {
-        res.status(500).json({ message: 'Error al crear usuario', error: error.message });
+        res.status(400).json({ message: 'Error al crear usuario', error: error.message });
     }
 }
 
@@ -88,7 +94,6 @@ async function remove(req, res) {
         res.status(500).json({ message: 'Error al eliminar usuario' });
     }
 }
-
 
 module.exports = {
     create,

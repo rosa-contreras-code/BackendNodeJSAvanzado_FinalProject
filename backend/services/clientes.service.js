@@ -18,7 +18,6 @@ async function createCliente(data) {
     });
 }
 
-
 async function getAllClientes() {
     return await Cliente.findAll();
 }

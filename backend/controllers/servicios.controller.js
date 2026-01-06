@@ -29,5 +29,3 @@ async function remove(req, res) {
 }
 
 module.exports = { create, getAll, getById, update, remove };
-
-
