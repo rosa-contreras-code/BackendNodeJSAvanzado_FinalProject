@@ -36,6 +36,16 @@ async function getAllUsers() {
     return await User.findAll();
 }
 
+async function getAvailableUsers() {
+    return await  User.findAll({
+        attributes: ['id', 'nombre'], // SOLO lo necesario
+        where: {
+            estado: 1
+            // tipo_usuario: 2 // solo profesionales
+        }
+    });
+}
+
 async function getUserById(id) {
     return await User.findByPk(id);
 }
@@ -55,6 +65,7 @@ async function deleteUser(id) {
 }
 
 module.exports = {
+    getAvailableUsers,
     createUser,
     getAllUsers,
     getUserById,

@@ -1,6 +1,7 @@
 const clienteService = require('../services/clientes.service');
 
 async function create(req, res) {
+    try {
     const { nombre, telefono } = req.body;
 
     if (!nombre || !telefono) {
@@ -11,6 +12,19 @@ async function create(req, res) {
 
     const cliente = await clienteService.createCliente(req.body);
     res.status(201).json(cliente);
+    } catch (error) {
+
+    //  Teléfono duplicado
+    if (error.name === 'SequelizeUniqueConstraintError') {
+      return res.status(400).json({
+        message: 'El teléfono ya está registrado'
+      });
+    }
+
+    res.status(500).json({
+      message: 'Error al crear cliente'
+    });
+  }
 }
 
 async function getAll(req, res) {

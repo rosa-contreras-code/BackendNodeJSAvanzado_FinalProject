@@ -4,9 +4,9 @@ async function create(req, res) {
     const user = req.usuario; // viene del JWT
 
     // Si es profesional, solo puede crear citas para sí mismo
-    if (user.tipo_usuario === 2 && req.body.id_usuario !== user.id) {
+    if (user.tipo_usuario === 2 && req.body.id_usuario != user.id) {
         return res.status(403).json({
-            message: 'No puede agendar citas para otro profesional'
+            message: 'No puede agendar citas para otro profesional: '
         });
     }
 
@@ -18,10 +18,13 @@ async function create(req, res) {
     }
 }
 
-
 async function getAll(req, res) {
+  try {
     const citas = await citaService.getAllCitas();
     res.json(citas);
+  } catch (error) {
+    res.status(500).json({ message: 'Error al obtener citas: ' + error.message });
+  }
 }
 
 async function getById(req, res) {

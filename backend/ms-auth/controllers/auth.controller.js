@@ -32,12 +32,28 @@ async function login(req, res) {
             { expiresIn: '30m' }
         );
 
-        res.json({ token });
+        res.json({ token, tipo_usuario: user.tipo_usuario});
     } catch (error) {
         res.status(500).json({ message: 'Error en login', error: error.message });
     }
 }
 
+async function getAll(req, res) {
+    try {
+        const users = await userService.getAllUsers();
+        res.json(users);
+    } catch (error) {
+        res.status(500).json({ message: 'Error al obtener usuarios ' + error.message });
+    }
+}
+async function getAvailableUsers(req, res) {
+    try {
+        const users = await userService.getAvailableUsers();
+        res.json(users);
+    } catch (error) {
+        res.status(500).json({ message: 'Error al obtener usuarios ' + error.message });
+    }
+}
 //crear
 async function create(req, res) {
     const { nombre, telefono, usuario, contrasena, tipo_usuario } = req.body;
@@ -96,6 +112,8 @@ async function remove(req, res) {
 }
 
 module.exports = {
+    getAll,
+    getAvailableUsers,
     create,
     getById,
     update,

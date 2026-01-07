@@ -1,4 +1,7 @@
 const Cita = require('../database/models/cita.model');
+const Cliente = require('../database/models/cliente.model');
+const Servicio = require('../database/models/servicio.model');
+const User = require('../database/models/user.model');
 
 const { Op } = require('sequelize');
 
@@ -47,7 +50,23 @@ async function createCita(data) {
 }
 
 async function getAllCitas() {
-    return await Cita.findAll();
+  return await Cita.findAll({
+    include: [
+      {
+        model: Cliente,
+        attributes: ['id', 'nombre']
+      },
+      {
+        model: Servicio,
+        attributes: ['id', 'nombre']
+      },
+      {
+        model: User,
+        attributes: ['id', 'nombre']
+      }
+    ],
+    // where: { id_usuario: req.usuario.id }
+  });
 }
 
 async function getCitaById(id) {

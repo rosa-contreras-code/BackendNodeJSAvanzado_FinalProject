@@ -13,6 +13,8 @@ router.get('/validate', authenticateToken, (req, res) => {
         usuario: req.usuario
     });
 });
+router.get('/', authenticateToken, isAdmin, ctrl.getAll);
+router.get('/available', authenticateToken, ctrl.getAvailableUsers);
 router.post('/', authenticateToken, isAdmin, ctrl.create);
 router.get('/:id', authenticateToken, isAdmin, ctrl.getById);
 router.put('/:id', authenticateToken, isAdmin, ctrl.update);
